@@ -1,0 +1,5 @@
+local-session/
+node_modules/
+cloudflared*
+# Keep the answers out of any repository students might see.
+PRIVATE-ANSWER-KEY.md

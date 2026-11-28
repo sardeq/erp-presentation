@@ -1,0 +1,17 @@
+# One-click deploy on Render: New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: save-the-company
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    numInstances: 1          # the game keeps its room in one process; never scale out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: HOST_KEY        # presenter secret; copy it from the Environment tab
+        generateValue: true

@@ -1,0 +1,7 @@
+local-session
+node_modules
+tests
+tools
+PRIVATE-ANSWER-KEY.md
+*.md
+cloudflared*
