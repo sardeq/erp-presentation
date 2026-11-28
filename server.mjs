@@ -44,7 +44,7 @@ function hostView(now) {
 function settings(r,b,seen) {
   const seconds = Number(b.seconds);
   if (!Number.isInteger(seconds) || seconds < 30 || seconds > 3600) refuse('Use a duration from 30 seconds to 60 minutes.',400);
-  if (!['full','compact'].includes(b.load)) refuse('Choose a puzzle load.',400);
+  if (!['classroom','full','compact'].includes(b.load)) refuse('Choose a puzzle load.',400);
   const origin = publicOrigin(b.url) || seen;
   Object.assign(r,{seconds,load:b.load,url:origin,left:seconds*1000});
 }
@@ -155,6 +155,10 @@ const server = http.createServer(async (req,res) => {
 });
 const port=Number(process.env.PORT || 4173);
 const bind=process.env.HOST || '127.0.0.1';
+server.on('error',error=>{
+  console.error(error.code==='EADDRINUSE' ? 'This port is in use. Stop the previous game or choose another PORT.' : error.message);
+  process.exitCode=1;
+});
 server.listen(port,bind,()=>{
   const local='http://127.0.0.1:'+server.address().port;
   console.log('Save the Company is running. Keep this window open.');

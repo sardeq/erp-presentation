@@ -1,3 +1,12 @@
+# Eight-mission Classroom Edition
+
+The previous deployed commit was 81baeb1. Its Sales Confirm failure reproduced on non-loopback HTTP: a correct answer sent zero requests. The revised client completed all 32 missions over that same type of connection.
+
+The local Node 22 rehearsal used the host, a 1280 by 720 projector and four independent Chrome sessions 320 to 390 pixels wide. The rendered QR decoded to the student room. All four teams practiced, completed eight missions each, and received the same ending. A wrong submission with a lost reply deducted 30 seconds once. Repeated submissions, refresh, disconnection, concurrent decisions, another team's draft, optional rescue, clear announcements, reset and a penalty-ended loss were checked. Fourteen engine and HTTP tests passed, including exact deadline, replay and restart coverage. The printable cards render as eight A4 pages.
+
+Run npm test for engine and HTTP checks. With Playwright and Chrome available run node tests/classroom-browser.mjs for the classroom browser rehearsal. Human pacing, physical phone cameras and classroom network quality still need a timed rehearsal.
+
+## Historical record for the original timed modes
 # Classroom rehearsal record
 
 Tested on Windows with Node 24.22.1 and headless Google Chrome 158. The private host, read-only projector and four table phones each had a separate browser context and isolated browser storage. Phone widths were 320, 360, 375 and 390 CSS pixels. The projector viewport was 1366 × 768.

@@ -26,3 +26,20 @@ dialog{width:min(540px,calc(100% - 24px));max-height:85dvh;border:1px solid #748
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .qr-button{background:transparent;border:0;padding:0;border-radius:4px;cursor:zoom-in}.qr-button img{display:block}.large-qr{display:block;width:min(100%,370px);margin:18px auto}.outcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.outcome-line{display:flex;gap:12px;align-items:flex-start;margin-top:14px}.outcome-line svg{flex:none;color:var(--blue)}.outcome-line p{margin:3px 0 0}.outcome-grid .bigscene .dock{max-height:300px}
 @media(max-width:700px){.outcome-grid{grid-template-columns:1fr}}
+.classroom .pass-note{color:var(--blue);font-size:.93rem;margin:10px 0}
+.classroom .clue{margin:12px 0;padding:10px 12px}.classroom .clue span{font-size:1.03rem}
+.classroom fieldset{margin-top:12px}.classroom .option{min-height:48px}
+.classroom .stock .opt-mark{display:none}.classroom .stock .option>span:last-child{width:auto}
+.classroom .stock .option{flex-wrap:nowrap}.classroom .guide{margin:10px 0;padding:9px 12px}
+.classroom #pick-note:not(:empty){color:var(--orange);margin-top:8px}
+.classroom .feedback p{color:var(--paper);margin:4px 0}
+
+@media (min-width: 801px) and (max-height: 800px) {
+  .projector #app { padding-top: 16px; }
+  .projector .section-head { margin-bottom: 12px; }
+  .projector .boardgrid .dock { max-height: 25vh; }
+  .projector .clockpanel { padding: 16px 20px; }
+  .projector .team-grid { margin-top: 12px; }
+}
+
+.clue span{white-space:pre-line}#news:empty{display:none}#news{position:sticky;top:0;z-index:4;pointer-events:none;background:#183649;color:#fff;text-align:center;font-weight:600}#news div{padding:5px 12px}

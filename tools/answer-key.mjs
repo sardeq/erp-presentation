@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { departments, shipment } from '../scenario.mjs';
+import { departments, classroom, rescues, shipment } from '../scenario.mjs';
 const out=[
   '# Save the Company | Private presenter answer key','',
   'For the presenter and Dr. Salem Alemaishat. Keep this file on the laptop. The server publishes only the public interface and each authenticated table’s current case material.','',
@@ -7,6 +7,16 @@ const out=[
   `The fictional live shipment is **${shipment.id}** for **${shipment.customer}**. One valid order authorizes **${shipment.quantity} instrument kits**. Training uses a separate simulation, **${shipment.practiceId}**. Its hold has no effect on the live load.`,'',
   'Full mode has six decisions per department. Core mode omits the two decisions marked *Full only* at each desk. The last decision opens during the final fifth of the gameplay clock. Multi-select answers may be chosen in any order.',''
 ];
+out.push('## Classroom edition · quick checks','','Read left to right. Each entry is one mission. Mission eight opens immediately after mission seven.','');
+for(const [id,steps] of Object.entries(classroom)){
+  out.push('### '+departments[id].name,'');
+  for(const [i,s] of [...steps,rescues[id]].entries()){
+    const names=[s.answers.action].flat().map(x=>s.fields[0].options.find(o=>o.id===x).label);
+    out.push((i===8?'Optional rescue':String(i+1))+'. '+s.title+' — **'+names.join(' + ')+'**. '+s.feedback.action.default);
+  }
+  out.push('');
+}
+out.push('## Original timed investigation modes','','The detailed records below apply to Full and Core.','');
 for(const d of Object.values(departments)){
   out.push('## '+d.name,'',d.clear,'');
   for(const [index,s] of d.steps.entries()){
